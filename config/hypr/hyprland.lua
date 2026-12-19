@@ -154,6 +154,21 @@ hl.bind(
 	mainMod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit")
 )
+-- Toggle Real-Time System Monitor HUD (Super + I)
+hl.bind(
+	mainMod .. " + I",
+	hl.dsp.exec_cmd(
+		"pkill -f '^(/usr/bin/)?kitty --class sysmon-hud' || kitty --class sysmon-hud -T 'System Monitor HUD' -e btop"
+	)
+)
+
+-- Toggle Survival Guide / Shortcut Cheat Sheet (Super + Alt + T)
+hl.bind(
+	mainMod .. " + ALT + T",
+	hl.dsp.exec_cmd(
+		"pkill -f '^(/usr/bin/)?kitty --class help-hud' || kitty --class help-hud -T 'Valk Survival Guide' -e $HOME/.local/bin/help-hud.sh"
+	)
+)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
@@ -280,6 +295,26 @@ hl.window_rule({
 	},
 	float = true,
 	size = { 1060, 720 },
+	center = true,
+})
+
+hl.window_rule({
+	name = "sysmon-floating-hud",
+	match = {
+		class = "sysmon-hud",
+	},
+	float = true,
+	size = { 1100, 700 },
+	center = true,
+})
+
+hl.window_rule({
+	name = "help-floating-hud",
+	match = {
+		class = "help-hud",
+	},
+	float = true,
+	size = { 960, 760 },
 	center = true,
 })
 
