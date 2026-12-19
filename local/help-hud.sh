@@ -28,7 +28,7 @@ warn_row() {
 render() {
   printf "\n"
   printf "  ${BOLD}${FROST}╭────────────────────────────────────────────────────────────────────────────╮${RESET}\n"
-  printf "  ${BOLD}${FROST}│${RESET}  ${BOLD}${TEXT}HOW TO USE THIS LAPTOP :)${RESET}  ${DIM}//${RESET}  ${YELLOW}Yes, there is no Start Menu. Breathe.${RESET}            ${BOLD}${FROST}│${RESET}\n"
+  printf "  ${BOLD}${FROST}│${RESET}    ${BOLD}${TEXT}HOW TO USE THIS LAPTOP :)${RESET}  ${DIM}//${RESET}  ${YELLOW}Yes, there is no Start Menu. Breathe.${RESET}    ${BOLD}${FROST}│${RESET}\n"
   printf "  ${BOLD}${FROST}╰────────────────────────────────────────────────────────────────────────────╯${RESET}\n"
   printf "  ${DIM}Note: \"Super\" is the Windows key. It runs Arch now. Make peace with it.${RESET}\n"
 
