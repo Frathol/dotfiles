@@ -26,10 +26,18 @@ warn_row() {
 }
 
 render() {
+  local title="HOW TO USE THIS LAPTOP :)"
+  local sub="Yes, there is no Start Menu. Breathe."
+  local width=76
+  local plain="${title}  //  ${sub}"
+  local pad_l=$(((width - ${#plain}) / 2))
+  local pad_r=$((width - ${#plain} - pad_l))
+
   printf "\n"
-  printf "  ${BOLD}${FROST}╭────────────────────────────────────────────────────────────────────────────╮${RESET}\n"
-  printf "  ${BOLD}${FROST}│${RESET}    ${BOLD}${TEXT}HOW TO USE THIS LAPTOP :)${RESET}  ${DIM}//${RESET}  ${YELLOW}Yes, there is no Start Menu. Breathe.${RESET}    ${BOLD}${FROST}│${RESET}\n"
-  printf "  ${BOLD}${FROST}╰────────────────────────────────────────────────────────────────────────────╯${RESET}\n"
+  printf "  ${BOLD}${FROST}╭%s╮${RESET}\n" "$(printf '─%.0s' $(seq 1 $width))"
+  printf "  ${BOLD}${FROST}│${RESET}%*s${BOLD}${TEXT}%s${RESET}  ${DIM}//${RESET}  ${YELLOW}%s${RESET}%*s${BOLD}${FROST}│${RESET}\n" \
+    "$pad_l" "" "$title" "$sub" "$pad_r" ""
+  printf "  ${BOLD}${FROST}╰%s╯${RESET}\n" "$(printf '─%.0s' $(seq 1 $width))"
   printf "  ${DIM}Note: \"Super\" is the Windows key. It runs Arch now. Make peace with it.${RESET}\n"
 
   section "BORROWING THIS LAPTOP? START HERE"
