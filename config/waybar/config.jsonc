@@ -8,7 +8,15 @@
   "height": 40,
   "modules-left": ["custom/search", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["network", "bluetooth", "group/hardware", "pulseaudio", "tray", "custom/power"],
+  "modules-right": [
+    "custom/theme",
+    "network",
+    "bluetooth",
+    "group/hardware",
+    "pulseaudio",
+    "tray",
+    "custom/power",
+  ],
   "hyprland/workspaces": {
     "disable-scroll": false,
     "all-outputs": true,
@@ -91,7 +99,7 @@
   "cpu": {
     "interval": 1,
     "format": " {usage}%",
-    "on-click": "kitty -e btop",
+    "on-click": "kitty --class sysmon-hud -T 'System Monitor HUD' -e btop",
   },
   "memory": {
     "format": "󰍛 {used:0.1f}G",
@@ -118,6 +126,7 @@
   },
   "network": {
     "format-wifi": " ",
+    "format-alt": "  󰇚 {bandwidthDownBytes} 󰕒 {bandwidthUpBytes}",
     "format-ethernet": "󰈀",
     "format-disconnected": "󰖪",
     "tooltip-format": "󰩟 {ipaddr}/{cidr}\n {essid} ({signalStrength}%)\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
@@ -140,6 +149,13 @@
       "default": ["", "", ""],
     },
     "on-click": "pavucontrol",
+  },
+  "custom/theme": {
+    "exec": "~/.local/bin/theme-switcher.py --waybar",
+    "return-type": "json",
+    "tooltip": true,
+    "on-click": "~/.local/bin/theme-switcher.py --menu",
+    "on-click-right": "~/.local/bin/theme-switcher.py --next",
   },
   "custom/power": {
     "format": "",

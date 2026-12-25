@@ -1,16 +1,86 @@
 #!/usr/bin/env bash
 
-# Nord Palette (Truecolor)
+# Dynamic Palette (mengikuti tema aktif dari theme-switcher.py)
+THEME=$(cat "$HOME/.cache/current-theme.txt" 2>/dev/null || echo "nord")
+
 RESET='\033[0m'
 BOLD='\033[1m'
-DIM='\033[38;2;97;110;136m'
-TEXT='\033[38;2;216;222;233m'
-FROST='\033[38;2;136;192;208m'
-BLUE='\033[38;2;129;161;193m'
-YELLOW='\033[38;2;235;203;139m'
-GREEN='\033[38;2;163;190;140m'
-RED='\033[38;2;191;97;106m'
-PURPLE='\033[38;2;180;142;173m'
+
+case "$THEME" in
+  everforest)
+    DIM='\033[38;2;133;146;137m'
+    TEXT='\033[38;2;211;198;170m'
+    FROST='\033[38;2;167;192;128m'
+    BLUE='\033[38;2;127;187;179m'
+    YELLOW='\033[38;2;219;188;127m'
+    GREEN='\033[38;2;167;192;128m'
+    RED='\033[38;2;230;126;128m'
+    ;;
+  catppuccin)
+    DIM='\033[38;2;127;132;156m'
+    TEXT='\033[38;2;205;214;244m'
+    FROST='\033[38;2;180;190;254m'
+    BLUE='\033[38;2;203;166;247m'
+    YELLOW='\033[38;2;249;226;175m'
+    GREEN='\033[38;2;166;227;161m'
+    RED='\033[38;2;243;139;168m'
+    ;;
+  rosepine)
+    DIM='\033[38;2;144;140;170m'
+    TEXT='\033[38;2;224;222;244m'
+    FROST='\033[38;2;235;188;186m'
+    BLUE='\033[38;2;196;167;231m'
+    YELLOW='\033[38;2;246;193;119m'
+    GREEN='\033[38;2;156;207;216m'
+    RED='\033[38;2;235;111;146m'
+    ;;
+  gruvbox)
+    DIM='\033[38;2;146;131;116m'
+    TEXT='\033[38;2;212;190;152m'
+    FROST='\033[38;2;216;166;87m'
+    BLUE='\033[38;2;125;174;163m'
+    YELLOW='\033[38;2;231;138;78m'
+    GREEN='\033[38;2;169;182;101m'
+    RED='\033[38;2;234;105;98m'
+    ;;
+  kanagawa)
+    DIM='\033[38;2;114;113;105m'
+    TEXT='\033[38;2;220;215;186m'
+    FROST='\033[38;2;126;156;216m'
+    BLUE='\033[38;2;149;127;184m'
+    YELLOW='\033[38;2;230;195;132m'
+    GREEN='\033[38;2;152;187;108m'
+    RED='\033[38;2;228;104;118m'
+    ;;
+  tokyonight)
+    DIM='\033[38;2;86;95;137m'
+    TEXT='\033[38;2;192;202;245m'
+    FROST='\033[38;2;122;162;247m'
+    BLUE='\033[38;2;125;207;255m'
+    YELLOW='\033[38;2;224;175;104m'
+    GREEN='\033[38;2;158;206;106m'
+    RED='\033[38;2;247;118;142m'
+    ;;
+  monochrome)
+    DIM='\033[38;2;113;113;122m'
+    TEXT='\033[38;2;244;244;245m'
+    FROST='\033[38;2;228;228;231m'
+    BLUE='\033[38;2;161;161;170m'
+    YELLOW='\033[38;2;212;194;154m'
+    GREEN='\033[38;2;163;184;153m'
+    RED='\033[38;2;201;123;123m'
+    ;;
+  *)
+    # Nord Frost (Default)
+    DIM='\033[38;2;97;110;136m'
+    TEXT='\033[38;2;216;222;233m'
+    FROST='\033[38;2;136;192;208m'
+    BLUE='\033[38;2;129;161;193m'
+    YELLOW='\033[38;2;235;203;139m'
+    GREEN='\033[38;2;163;190;140m'
+    RED='\033[38;2;191;97;106m'
+    ;;
+esac
 
 section() {
   printf "\n  ${BOLD}${BLUE}▸ %s${RESET}\n" "$1"
@@ -74,6 +144,7 @@ render() {
   row "Super + Alt + P" "Projector script. Instant presentation damage control."
 
   section "VIBES, MONITORING & SIDE QUESTS"
+  row "Super + T" "Theme switcher. Repaint the setup (or click 󰏘 on bar)."
   row "Super + I" "System Monitor HUD (check why the fans are taking off)."
   row "Super + B" "Toggle top bar (Waybar). Peak minimalism."
   row "Super + W" "Wallpaper picker. Fresh paint, zero effort."
@@ -85,4 +156,4 @@ render() {
   printf "  ${GREEN}Press [q] or [Super + Alt + T] to close${RESET}  ${DIM}|  Scroll / Arrow keys to navigate${RESET}\n\n"
 }
 
-render | less -R --mouse --wheel-lines=3 -P " [q] Close  |  Scroll / Arrows to read "
+render | LESSUTFCHARDEF="E000-F8FF:p,F0000-FFFFD:p,100000-10FFFD:p" less -R --mouse --wheel-lines=3 -P " [q] Close  |  Scroll / Arrows to read "

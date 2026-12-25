@@ -6,6 +6,7 @@
 -- ################
 require("monitors")
 require("workspaces")
+local has_theme, theme = pcall(require, "theme")
 
 -- ###################
 -- ### MY PROGRAMS ###
@@ -45,7 +46,7 @@ hl.config({
 		allow_tearing = false,
 		layout = "dwindle",
 		col = {
-			active_border = "rgba(ffffff33)",
+			active_border = (has_theme and theme.active_border) or "rgba(88c0d088)",
 			inactive_border = "rgba(00000000)",
 		},
 	},
@@ -148,6 +149,7 @@ hl.device({
 -- ###################
 -- ### KEYBINDINGS ###
 -- ###################
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("$HOME/.local/bin/theme-switcher.py --menu"))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(

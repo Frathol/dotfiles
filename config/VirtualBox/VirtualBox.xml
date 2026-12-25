@@ -5,25 +5,63 @@
 ** is running, your changes will be overwritten later, without taking effect.
 ** Use VBoxManage or the VirtualBox Manager GUI to make changes.
 **
-** Written by VirtualBox 7.2.6 (r172322)
+** Written by VirtualBox 7.2.22 (r175245)
 -->
-<VirtualBox xmlns="http://www.virtualbox.org/" version="1.12-linux">
+<VirtualBox xmlns="http://www.virtualbox.org/" version="1.21-linux">
   <Global>
     <ExtraData>
-      <ExtraDataItem name="GUI/LastWindowPosition" value="967,46,944,1025"/>
-      <ExtraDataItem name="GUI/Tools/LastItemsSelected" value="Home,Details"/>
+      <ExtraDataItem name="GUI/Details/Elements" value="general,system,preview,display,storage,audio,network,usb,sharedFolders,description"/>
+      <ExtraDataItem name="GUI/HostNetworkManager/Details/Expanded" value="true"/>
+      <ExtraDataItem name="GUI/LastItemSelected" value="m=52168cd8-c399-46ec-ab8f-7ed311a99c58"/>
+      <ExtraDataItem name="GUI/LastWindowPosition" value="6,46,1908,1028"/>
+      <ExtraDataItem name="GUI/RecentFolderCD" value="/home/frathol/Documents/ISO Images"/>
+      <ExtraDataItem name="GUI/RecentListCD" value="/home/frathol/Documents/ISO Images/19044.1288.211006-0501.21h2_release_svc_refresh_CLIENT_LTSC_EVAL_x64FRE_en-gb.iso,/home/frathol/KULIAH/Jarkom/CloudCompt/ubuntu-26.04-live-server-amd64.iso,/home/frathol/KULIAH/Jarkom/CloudCompt/ubuntu-24.04.4-live-server-amd64.iso"/>
+      <ExtraDataItem name="GUI/Settings/ExpertMode" value="true"/>
+      <ExtraDataItem name="GUI/SnapshotManager/Details/Expanded" value="true"/>
+      <ExtraDataItem name="GUI/SplitterSizes" value="825,1030"/>
+      <ExtraDataItem name="GUI/Tools/LastItemsSelected" value="Machines,Details"/>
+      <ExtraDataItem name="GUI/VMActivityMonitorDataSeriesColors" value="#ffff00ff,#ff308cc6"/>
+      <ExtraDataItem name="HostOnly/vboxnet0/IPAddress" value="192.168.56.1"/>
+      <ExtraDataItem name="HostOnly/vboxnet0/IPNetMask" value="255.255.255.0"/>
     </ExtraData>
-    <MachineRegistry/>
+    <MachineRegistry>
+      <MachineEntry uuid="{ea2668ee-3f08-4e6f-b880-88d79d1d3dd1}" src="/home/frathol/VirtualBox VMs/Ubuntu_Template/Ubuntu_Template.vbox"/>
+      <MachineEntry uuid="{4fbbaf44-6b6c-47a7-82f5-065ac7583ac6}" src="/home/frathol/VirtualBox VMs/dmz-web-01/dmz-web-01.vbox"/>
+      <MachineEntry uuid="{52168cd8-c399-46ec-ab8f-7ed311a99c58}" src="/home/frathol/VirtualBox VMs/win-client-01/win-client-01.vbox"/>
+    </MachineRegistry>
     <NetserviceRegistry>
       <DHCPServers>
-        <DHCPServer networkName="HostInterfaceNetworking-vboxnet0" IPAddress="192.168.56.100" networkMask="255.255.255.0" lowerIP="192.168.56.101" upperIP="192.168.56.254" enabled="1"/>
+        <DHCPServer networkName="HostInterfaceNetworking-vboxnet0" IPAddress="192.168.56.100" networkMask="255.255.255.0" lowerIP="192.168.56.101" upperIP="192.168.56.200" enabled="0"/>
+        <DHCPServer networkName="k3s-NatNetwork" IPAddress="10.0.2.2" networkMask="255.255.255.0" lowerIP="10.0.2.3" upperIP="10.0.2.254" enabled="1">
+          <Options>
+            <Option name="3" value="10.0.2.1"/>
+            <Option name="6" value="192.168.1.1"/>
+          </Options>
+        </DHCPServer>
       </DHCPServers>
+      <NATNetworks>
+        <NATNetwork networkName="k3s-NatNetwork" network="10.0.2.0/24" ipv6="0" ipv6prefix="fd17:625c:f037:2::/64" advertiseDefaultIPv6Route="0" needDhcp="1" enabled="1">
+          <PortForwarding4>
+            <Forwarding name="HeadLamp" proto="1" hostip="127.0.0.1" hostport="9090" guestip="10.0.2.101" guestport="31366"/>
+            <Forwarding name="Rule 1" proto="1" hostip="127.0.0.1" hostport="2221" guestip="10.0.2.101" guestport="22"/>
+            <Forwarding name="Rule 2" proto="1" hostip="127.0.0.1" hostport="2222" guestip="10.0.2.102" guestport="22"/>
+            <Forwarding name="Rule 3" proto="1" hostip="127.0.0.1" hostport="2223" guestip="10.0.2.103" guestport="22"/>
+            <Forwarding name="TestCurl" proto="1" hostip="127.0.0.1" hostport="8889" guestip="10.0.2.101" guestport="32466"/>
+            <Forwarding name="Web-Node" proto="1" hostip="127.0.0.1" hostport="8888" guestip="10.0.2.101" guestport="32466"/>
+            <Forwarding name="k9s" proto="1" hostip="127.0.0.1" hostport="2224" guestip="10.0.2.101" guestport="6443"/>
+          </PortForwarding4>
+          <Mappings>
+            <Loopback4 address="127.0.0.1" offset="2"/>
+          </Mappings>
+        </NATNetwork>
+      </NATNetworks>
     </NetserviceRegistry>
     <SharedFolders/>
     <Updates enabled="false">
       <Host enabled="false" channel="1" checkFreqSec="86400" repoUrl="https://update.virtualbox.org" checkCount="0"/>
     </Updates>
-    <SystemProperties defaultMachineFolder="/home/frathol/VirtualBox VMs" defaultHardDiskFormat="VDI" VRDEAuthLibrary="VBoxAuth" webServiceAuthLibrary="VBoxAuth" LogHistoryCount="3" proxyMode="0" exclusiveHwVirt="true"/>
+    <SystemProperties defaultMachineFolder="/home/frathol/VirtualBox VMs" defaultHardDiskFormat="VDI" VRDEAuthLibrary="VBoxAuth" webServiceAuthLibrary="VBoxAuth" LogHistoryCount="3" proxyMode="0"/>
+    <PlatformProperties exclusiveHwVirt="true"/>
     <USBDeviceFilters/>
   </Global>
 </VirtualBox>
