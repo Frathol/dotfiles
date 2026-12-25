@@ -10,6 +10,7 @@ HOME = Path.home()
 STATE_FILE = HOME / ".cache" / "current-theme.txt"
 
 THEMES = [
+    # --- DARK PALETTES ---
     {
         "id": "nord",
         "name": "Nord Frost",
@@ -81,6 +82,62 @@ THEMES = [
         "fg": "#f4f4f5", "fg_dim": "#71717a",
         "accent": "#e4e4e7", "accent2": "#a1a1aa",
         "green": "#a3b899", "yellow": "#d4c29a", "red": "#c97b7b", "purple": "#a1a1aa",
+    },
+
+    # --- GRAY, CREAM & LIGHT PALETTES ---
+    {
+        "id": "concrete",
+        "name": "Warm Concrete",
+        "desc": "Matte stone & graphite",
+        "bg": "#3a3a3d", "bg_alt": "#47474b", "surface": "#5a5a60",
+        "fg": "#ecebe8", "fg_dim": "#a6a5a1",
+        "accent": "#d6cfc2", "accent2": "#a8b2b8",
+        "green": "#9db89a", "yellow": "#d9be82", "red": "#d47a7a", "purple": "#b8a4c4",
+    },
+    {
+        "id": "slate",
+        "name": "Foggy Slate",
+        "desc": "Soft neutral gray",
+        "bg": "#dcdde1", "bg_alt": "#cfd1d8", "surface": "#bdc0ca",
+        "fg": "#22252a", "fg_dim": "#5f6573",
+        "accent": "#475569", "accent2": "#526d82",
+        "green": "#467359", "yellow": "#9e7328", "red": "#b54850", "purple": "#6f5a8a",
+    },
+    {
+        "id": "cream",
+        "name": "Alabaster Cream",
+        "desc": "Warm ivory & espresso",
+        "bg": "#f4efe6", "bg_alt": "#e9e1d3", "surface": "#d9cebc",
+        "fg": "#332b24", "fg_dim": "#7d7063",
+        "accent": "#9c6644", "accent2": "#5f7a70",
+        "green": "#55754c", "yellow": "#b07d2b", "red": "#b84a48", "purple": "#8a5f7a",
+    },
+    {
+        "id": "rosepine_dawn",
+        "name": "Rose Pine Dawn",
+        "desc": "Soft cream & muted rose",
+        "bg": "#faf4ed", "bg_alt": "#f2e9e1", "surface": "#dfdad9",
+        "fg": "#575279", "fg_dim": "#9893a5",
+        "accent": "#d7827e", "accent2": "#286983",
+        "green": "#56949f", "yellow": "#ea9d34", "red": "#b4637a", "purple": "#907aa9",
+    },
+    {
+        "id": "nordsnow",
+        "name": "Nord Snow",
+        "desc": "Crisp arctic light",
+        "bg": "#eceff4", "bg_alt": "#e5e9f0", "surface": "#d8dee9",
+        "fg": "#2e3440", "fg_dim": "#616e88",
+        "accent": "#5e81ac", "accent2": "#4c7a94",
+        "green": "#5f8551", "yellow": "#b58034", "red": "#bf616a", "purple": "#91688a",
+    },
+    {
+        "id": "paper",
+        "name": "Paper White",
+        "desc": "Clean matte white & ink",
+        "bg": "#f5f5f7", "bg_alt": "#e8e8ed", "surface": "#d4d4dc",
+        "fg": "#1c1c21", "fg_dim": "#6e6e78",
+        "accent": "#3b6ea5", "accent2": "#5c7fa3",
+        "green": "#3d7a53", "yellow": "#a67421", "red": "#c4454d", "purple": "#7a5c9e",
     },
 ]
 
@@ -308,7 +365,7 @@ def mode_menu() -> None:
         [
             "wofi", "--dmenu", "--allow-markup", "--insensitive",
             "--prompt", "Choose Theme...",
-            "--width", "500", "--height", "440",
+            "--width", "500", "--height", "560",
         ],
         input="\n".join(rows),
         text=True,
