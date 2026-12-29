@@ -7,6 +7,7 @@ REPO="$HOME/Personal/dotfiles"
 CONFIG_DIRS=(
   fastfetch
   hypr
+  cyber-hud
   kitty
   mako
   nvim

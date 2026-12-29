@@ -204,9 +204,11 @@ render() {
   row "Super + W" "Wallpaper picker. Fresh paint, zero effort."
   row "Super + D" "Roll a dice. Outsource tough life decisions."
   row "Super + G" "Launch Scoundrel (urgent card-dungeon break)."
+  row "Super + Alt + C" "Cybersec CLI cheatsheet HUD (press / to search)."
   row "Super + Alt + T" "Toggle this cheat sheet."
 
   printf "\n  ${DIM}Media & brightness keys work normally—even while the screen is locked.${RESET}\n"
+  row "Super + Alt + C" "Cybersec CLI cheatsheet HUD (press / to search)."
   printf "  ${GREEN}Press [q] or [Super + Alt + T] to close${RESET}  ${DIM}|  Scroll / Arrow keys to navigate${RESET}\n\n"
 }
 

@@ -186,6 +186,14 @@ hl.bind("CTRL + " .. mainMod .. " + P", hl.dsp.exec_cmd("nwg-displays"))
 hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("~/.local/bin/proyektor.sh"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
 
+-- Toggle Cybersec Cheatsheet HUD (Super + Alt + C)
+hl.bind(
+	mainMod .. " + ALT + C",
+	hl.dsp.exec_cmd(
+		"pkill -f '^(/usr/bin/)?kitty --class cyber-hud' || kitty --class cyber-hud -T 'Cybersec Cheatsheet' -e $HOME/.local/bin/cyber-hud.py"
+	)
+)
+
 -- Clipboard History (Super + Shift + V)
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
 
@@ -317,6 +325,16 @@ hl.window_rule({
 	},
 	float = true,
 	size = { 960, 760 },
+	center = true,
+})
+
+hl.window_rule({
+	name = "cyber-floating-hud",
+	match = {
+		class = "cyber-hud",
+	},
+	float = true,
+	size = { 1080, 760 },
 	center = true,
 })
 
